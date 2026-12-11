@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mizuiku 2026 - Phòng Thí Nghiệm Ảo: Em Yêu Nước Sạch</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #bae6fd 0%, #f0f9ff 35%, #ecfeff 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0369a1, #0284c7, #06b6d4);
+      color: white;
+      padding: 18px 16px 24px;
+      text-align: center;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 3vw, 2.05rem);
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.98rem;
+      opacity: 0.95;
+    }
+
+    .status-strip {
+      max-width: 1080px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pill {
+      background: white;
+      border: 2px solid #bae6fd;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: white;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.3);
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      border: 2px solid #e0f2fe;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--primary-dark);
+      font-size: 1.32rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: -6px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    /* Trạm 1 */
+    .water-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .water-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .water-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .water-card.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.18);
+    }
+
+    .water-card .emoji {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .tag-type {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tag-fresh { background: #dcfce7; color: #166534; }
+    .tag-salt  { background: #fee2e2; color: #991b1b; }
+    .tag-dirty { background: #fef3c7; color: #92400e; }
+
+    .info-box {
+      background: #f0f9ff;
+      border-left: 5px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+      line-height: 1.55;
+    }
+
+    .role-quiz {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .role-item {
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px dashed #93c5fd;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      text-align: left;
+      transition: 0.2s;
+    }
+
+    .role-item.checked {
+      background: #dcfce7;
+      border: 2px solid var(--success);
+      color: #14532d;
+    }
+
+    /* Trạm 2: STEM 7 tầng */
+    .stem-banner {
+      background: linear-gradient(90deg, #e0f2fe, #f0fdf4);
+      border: 2px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stem-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .stem-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .material-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .mat-btn {
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: left;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mat-btn small {
+      font-weight: 500;
+      color: #64748b;
+      font-size: 0.78rem;
+    }
+
+    .mat-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .mat-btn.distractor {
+      border-style: dashed;
+    }
+
+    .bottle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 18px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .bottle {
+      width: 215px;
+      min-height: 295px;
+      border: 4px solid #38bdf8;
+      border-top: none;
+      border-bottom-left-radius: 36px;
+      border-bottom-right-radius: 36px;
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column-reverse;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 12px rgba(2, 132, 199, 0.12);
+    }
+
+    .bottle-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      padding: 16px;
+      pointer-events: none;
+    }
+
+    .layer {
+      padding: 7px 8px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: #fff;
+      border-top: 1px solid rgba(255,255,255,0.45);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: dropIn 0.2s ease;
+    }
+
+    @keyframes dropIn {
+      from { transform: translateY(-10px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .layer-vai  { background: #64748b; }
+    .layer-bong { background: #94a3b8; color: #0f172a; }
+    .layer-than { background: #1e293b; }
+    .layer-catmin { background: #f59e0b; color: #0f172a; }
+    .layer-cattho { background: #d97706; }
+    .layer-soinho { background: #475569; }
+    .layer-soilon { background: #334155; }
+    .layer-bad  { background: #dc2626; }
+
+    .beaker {
+      margin-top: 12px;
+      width: 185px;
+      height: 82px;
+      border: 3px solid #0284c7;
+      border-top: none;
+      border-radius: 0 0 18px 18px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .water-result {
+      width: 100%;
+      height: 0%;
+      transition: all 0.7s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #0f172a;
+    }
+
+    .btn-action {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 6px;
+      margin-top: 8px;
+      transition: 0.15s;
+    }
+
+    .btn-action:hover { opacity: 0.92; }
+    .btn-action.secondary { background: #64748b; }
+    .btn-action.warn { background: #d97706; }
+    .btn-action.success { background: var(--success); }
+
+    /* Trạm 3: Dòng sông & Xử lý tình huống */
+    .river-scene {
+      border-radius: 18px;
+      padding: 16px;
+      transition: all 0.5s ease;
+      border: 2px solid #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .river-bank {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.45rem;
+      padding: 4px 10px;
+    }
+
+    .river-water {
+      height: 105px;
+      border-radius: 14px;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-size: 1.35rem;
+      font-weight: 700;
+      transition: background 0.5s ease;
+      padding: 0 12px;
+      text-align: center;
+    }
+
+    .meter-bar {
+      height: 20px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 16px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 10%;
+      background: var(--danger);
+      transition: all 0.4s ease;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mission-card {
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: left;
+    }
+
+    .mission-card:hover {
+      border-color: var(--primary);
+    }
+
+    .mission-card.active-mission {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .mission-card.solved {
+      border-color: var(--success);
+      background: #dcfce7;
+    }
+
+    .mission-card.wrong-pick {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+
+    .scenario-box {
+      background: #f8fafc;
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .choice-btn {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    /* Trạm 4 */
+    .pledge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .pledge-item {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      padding: 11px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .pledge-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .input-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid #bae6fd;
+      font-size: 1rem;
+    }
+
+    .certificate {
+      display: none;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #fefce8, #e0f2fe);
+      border: 4px double #0284c7;
+      border-radius: 20px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #f59e0b;
+      color: white;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💧 MIZUIKU 2026 – PHÒNG THÍ NGHIỆM NƯỚC SẠCH</h1>
+    <p>Học liệu tương tác: Khám phá – Thử nghiệm STEM – Giải cứu Dòng sông quê em</p>
+  </header>
+
+  <div class="status-strip">
+    <div class="pill">🧪 Mẫu nước đang chọn: <span id="badge-water">Nước sông phù sa</span></div>
+    <div class="pill">🏞️ Độ sạch dòng sông: <span id="badge-river">10/100</span></div>
+    <div class="pill">⭐ Điểm trải nghiệm: <span id="badge-points">0</span> điểm</div>
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('tab1', this)">1. Chọn mẫu nước</button>
+      <button class="tab-btn" onclick="openTab('tab2', this)">2. Lọc nước STEM 7 tầng</button>
+      <button class="tab-btn" onclick="openTab('tab3', this)">3. Giải cứu dòng sông</button>
+      <button class="tab-btn" onclick="openTab('tab4', this)">4. Đại sứ Nước sạch</button>
+    </div>
+
+    <!-- TRẠM 1: KHÁM PHÁ & CHỌN MẪU NƯỚC ĐỂ MANG SANG TRẠM 2 -->
+    <section id="tab1" class="panel active">
+      <h2>🌊 Trạm 1: Khám phá nguồn nước & Lấy mẫu thí nghiệm</h2>
+      <p class="subtitle">
+        Bấm vào từng nguồn nước để tìm hiểu tính chất. <strong>Lưu ý:</strong> Mẫu nước em chọn ở đây sẽ được chuyển trực tiếp sang <strong>Trạm 2 (Thí nghiệm lọc nước)</strong> để xử lý!
+      </p>
+
+      <div class="water-grid">
+        <div class="water-card selected" onclick="selectWater('song', this)">
+          <span class="emoji">🏞️</span>
+          <strong>Nước sông phù sa</strong>
+          <div><span class="tag-type tag-fresh">Nước ngọt • Nhiều cặn</span></div>
+        </div>
+        <div class="water-card" onclick="selectWater('ao', this)">
+          <span class="emoji">🦆</span>
+          <strong>Nước ao hồ có mùi</strong>
+          <div><span class="tag-type tag-dirty">Nước ngọt • Đục & có mùi</span></div>
+        </div>
+        <div class="water-card" onclick="selectWater('mua', this)">
+          <span class="emoji">🌧️</span>
+          <strong>Nước mưa đầu mùa</strong>
+          <div><span class="tag-type tag-fresh">Nước ngọt • Bụi nhẹ</span></div>
+        </div>
+        <div class="water-card" onclick="selectWater('gieng', this)">
+          <span class="emoji">🪣</span>
+          <strong>Nước giếng nhiễm phèn</strong>
+          <div><span class="tag-type tag-dirty">Nước ngầm • Vàng & mùi</span></div>
+        </div>
+        <div class="water-card" onclick="selectWater('bien', this)">
+          <span class="emoji">🌊</span>
+          <strong>Nước biển mặn</strong>
+          <div><span class="tag-type tag-salt">Nước mặn • Hòa tan muối</span></div>
+        </div>
+      </div>
+
+      <div id="water-detail" class="info-box">
+        <strong>🏞️ Mẫu đã chọn: Nước sông phù sa.</strong> Chứa nhiều bùn đất, lá mục và hạt cát nhỏ lơ lửng. Phù hợp để lọc thô qua các tầng vật liệu từ thô đến mịn!
+      </div>
+
+      <button class="btn-action" onclick="goToStem()">➡️ Mang mẫu nước này sang Trạm 2 để lọc thử</button>
+
+      <hr style="border:none; border-top:1px solid #e2e8f0; margin:20px 0;" />
+
+      <h3>🎯 Thử thách nhanh: Đâu là vai trò của nước trong cuộc sống? (Chọn tất cả ý đúng)</h3>
+      <div class="role-quiz">
+        <button class="role-item" onclick="toggleRole(this, true)">🚰 Uống, nấu ăn, tắm giặt hằng ngày</button>
+        <button class="role-item" onclick="toggleRole(this, true)">🌱 Tưới tiêu nông nghiệp và nuôi thủy sản</button>
+        <button class="role-item" onclick="toggleRole(this, false)">🔥 Dùng nước để dập tắt đám cháy xăng dầu đang bùng lớn</button>
+        <button class="role-item" onclick="toggleRole(this, true)">🏫 Rửa tay sạch khuẩn, giữ vệ sinh trường lớp</button>
+      </div>
+      <p id="role-feedback" style="font-weight:700; margin-top:10px;"></p>
+    </section>
+
+    <!-- TRẠM 2: THÍ NGHIỆM STEM LỌC NƯỚC 7 TẦNG CÓ PHƯƠNG ÁN GÂY NHIỄU -->
+    <section id="tab2" class="panel">
+      <h2>🔬 Trạm 2: Chế tạo bình lọc nước STEM 7 tầng</h2>
+      <p class="subtitle">
+        Hãy xếp lần lượt <strong>tối đa 7 tầng vật liệu từ dưới đáy bình lên trên miệng bình</strong> sao cho giữ lại rác lớn ở trên, cặn mịn và mùi hôi ở dưới. Cẩn thận với các <strong>vật liệu gây nhiễu</strong> không phù hợp!
+      </p>
+
+      <div class="stem-banner">
+        <div>
+          <strong>🧪 Mẫu nước đang thử nghiệm:</strong> <span id="stem-water-name" style="color:#0369a1; font-weight:700;">Nước sông phù sa</span>
+          <div id="stem-water-hint" style="font-size:0.88rem; color:#475569;">Yêu cầu: Cần đủ 7 tầng lọc thô → mịn để giữ sạch phù sa.</div>
+        </div>
+        <button class="btn-action" style="margin:0;" onclick="openTab('tab1', document.querySelectorAll('.tab-btn')[0])">🔄 Đổi mẫu nước khác</button>
+      </div>
+
+      <div class="stem-layout">
+        <div>
+          <p style="margin-top:0;"><strong>Bước 1: Chọn vật liệu xếp từ đáy bình lên trên (7 tầng):</strong></p>
+          <div class="material-list">
+            <button class="mat-btn" onclick="addLayer('vai')">
+              <span>1. 🧻 Vải xô / Lưới lọc đáy</span>
+              <small>Chặn vật liệu rơi xuống cốc</small>
+            </button>
+            <button class="mat-btn" onclick="addLayer('bong')">
+              <span>2. ☁️ Bông gòn y tế</span>
+              <small>Giữ cặn siêu mịn cuối cùng</small>
+            </button>
+            <button class="mat-btn" onclick="addLayer('than')">
+              <span>3. 🖤 Than hoạt tính</span>
+              <small>Khử mùi hôi, hấp thụ màu</small>
+            </button>
+            <button class="mat-btn" onclick="addLayer('catmin')">
+              <span>4. 🟨 Cát mịn sạch</span>
+              <small>Lọc hạt phù sa nhỏ</small>
+            </button>
+            <button class="mat-btn" onclick="addLayer('cattho')">
+              <span>5. 🟧 Cát thô (cát vàng)</span>
+              <small>Giữ cặn kích thước vừa</small>
+            </button>
+            <button class="mat-btn" onclick="addLayer('soinho')">
+              <span>6. 🪨 Sỏi nhỏ</span>
+              <small>Giữ lá vụn, cặn lớn</small>
+            </button>
+            <button class="mat-btn" onclick="addLayer('soilon')">
+              <span>7. ⛰️ Sỏi lớn (trên cùng)</span>
+              <small>Chặn rác thô, giảm lực nước</small>
+            </button>
+
+            <!-- Các phương án gây nhiễu -->
+            <button class="mat-btn distractor" onclick="addLayer('giay')">
+              <span>📄 Giấy ăn mỏng</span>
+              <small>Vật liệu thử nghiệm</small>
+            </button>
+            <button class="mat-btn distractor" onclick="addLayer('datset')">
+              <span>🟤 Đất sét vườn</span>
+              <small>Vật liệu thử nghiệm</small>
+            </button>
+            <button class="mat-btn distractor" onclick="addLayer('xaphong')">
+              <span>🧼 Bột xà phòng</span>
+              <small>Vật liệu thử nghiệm</small>
+            </button>
+          </div>
+
+          <button class="btn-action success" onclick="runFilter()">💧 Chạy thí nghiệm lọc</button>
+          <button class="btn-action warn" onclick="undoLayer()">↩️ Bỏ tầng trên cùng</button>
+          <button class="btn-action secondary" onclick="resetFilter()">🔄 Xóa làm lại</button>
+
+          <div id="stem-feedback" class="info-box" style="margin-top:14px; display:none;"></div>
+        </div>
+
+        <div class="bottle-wrap">
+          <div style="font-weight:700; margin-bottom:6px; color:#92400e;">🪣 Rót mẫu nước từ trên xuống (<span id="layer-count">0</span>/7 tầng)</div>
+          <div id="bottle" class="bottle">
+            <div id="bottle-placeholder" class="bottle-placeholder">
+              Chưa có vật liệu.<br/>Hãy bấm chọn các lớp từ đáy bình lên trên!
+            </div>
+          </div>
+          <div style="font-size:1.3rem; margin-top:4px;">⬇️</div>
+          <div class="beaker">
+            <div id="water-result" class="water-result">Chưa lọc</div>
+          </div>
+          <div style="font-size:0.88rem; color:#475569; margin-top:6px;">Cốc hứng nước sau khi qua bình lọc</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRẠM 3: GIẢI CỨU DÒNG SÔNG QUA XỬ LÝ TÌNH HUỐNG & PHÂN LOẠI -->
+    <section id="tab3" class="panel">
+      <h2>🏞️ Trạm 3: Giải cứu Dòng sông quê em (4 Nhiệm vụ thực tế)</h2>
+      <p class="subtitle">
+        Dòng sông đang ô nhiễm nặng! Em hãy bấm vào <strong>từng điểm nóng</strong> bên dưới, đọc tình huống thực tế ở trường học/địa phương và chọn <strong>cách xử lý đúng đắn nhất</strong> để hồi sinh dòng sông (cẩn thận vì chọn sai sẽ làm sông ô nhiễm thêm!).
+      </p>
+
+      <div>
+        <strong>Chỉ số hồi sinh dòng sông: <span id="river-score">10</span>/100 điểm</strong>
+        <div class="meter-bar">
+          <div id="river-fill" class="meter-fill"></div>
+        </div>
+      </div>
+
+      <div id="river-scene" class="river-scene" style="background:#fef2f2;">
+        <div class="river-bank" id="bank-top">🏭 🗑️ 🥀 🏚️ 🗑️</div>
+        <div class="river-water" id="river-water" style="background:#78716c; color:white;">
+          <span>🛍️ Rác thải nổi</span>
+          <span>🛢️ Nước thải đen</span>
+          <span>🥀 Cá không sống nổi</span>
+        </div>
+        <div class="river-bank" id="bank-bottom">🚮 🪵 🧴 🍂 🗑️</div>
+      </div>
+
+      <p><strong>Bước 1: Chọn một nhiệm vụ để giải quyết:</strong></p>
+      <div class="mission-grid">
+        <div class="mission-card active-mission" id="m-card-0" onclick="openMission(0)">
+          <strong>Điểm nóng 1: Bãi rác ven bờ 🗑️</strong>
+          <div style="font-size:0.86rem; color:#475569; margin-top:4px;">Trạng thái: <span id="m-status-0">⏳ Chưa xử lý</span></div>
+        </div>
+        <div class="mission-card" id="m-card-1" onclick="openMission(1)">
+          <strong>Điểm nóng 2: Vòi nước sân trường 🚰</strong>
+          <div style="font-size:0.86rem; color:#475569; margin-top:4px;">Trạng thái: <span id="m-status-1">⏳ Chưa xử lý</span></div>
+        </div>
+        <div class="mission-card" id="m-card-2" onclick="openMission(2)">
+          <strong>Điểm nóng 3: Cống thoát nước bếp ăn 🍲</strong>
+          <div style="font-size:0.86rem; color:#475569; margin-top:4px;">Trạng thái: <span id="m-status-2">⏳ Chưa xử lý</span></div>
+        </div>
+        <div class="mission-card" id="m-card-3" onclick="openMission(3)">
+          <strong>Điểm nóng 4: Bờ đất sạt lở 🌳</strong>
+          <div style="font-size:0.86rem; color:#475569; margin-top:4px;">Trạng thái: <span id="m-status-3">⏳ Chưa xử lý</span></div>
+        </div>
+        <div class="mission-card" id="m-card-4" onclick="openMission(4)">
+          <strong>Điểm nóng 5: Thói quen dùng chai nhựa 🧴</strong>
+          <div style="font-size:0.86rem; color:#475569; margin-top:4px;">Trạng thái: <span id="m-status-4">⏳ Chưa xử lý</span></div>
+        </div>
+      </div>
+
+      <div id="scenario-box" class="scenario-box"></div>
+    </section>
+
+    <!-- TRẠM 4: CAM KẾT & CHỨNG NHẬN -->
+    <section id="tab4" class="panel">
+      <h2>🏅 Trạm 4: Bảng Cam Kết – Đại Sứ Nước Sạch Mizuiku</h2>
+      <p class="subtitle">Hoàn thành các trạm trải nghiệm, nhập thông tin của em/nhóm em và chọn hành động cam kết mỗi ngày!</p>
+
+      <div class="input-row">
+        <input type="text" id="student-name" placeholder="Nhập họ và tên của em (hoặc tên nhóm)" />
+        <input type="text" id="student-class" placeholder="Nhập lớp (Ví dụ: Lớp 4A)" />
+      </div>
+
+      <div class="pledge-grid">
+        <label class="pledge-item"><input type="checkbox" class="pledge-chk" checked /> Khóa vòi nước khi đang xoa xà phòng rửa tay</label>
+        <label class="pledge-item"><input type="checkbox" class="pledge-chk" checked /> Mang bình nước cá nhân, hạn chế chai nhựa dùng 1 lần</label>
+        <label class="pledge-item"><input type="checkbox" class="pledge-chk" /> Tận dụng nước rửa rau/vo gạo để tưới bồn hoa lớp học</label>
+        <label class="pledge-item"><input type="checkbox" class="pledge-chk" /> Phân loại rác đúng quy định, không vứt rác xuống cống/sông</label>
+        <label class="pledge-item"><input type="checkbox" class="pledge-chk" /> Báo ngay cho thầy cô khi thấy vòi nước bị rò rỉ</label>
+        <label class="pledge-item"><input type="checkbox" class="pledge-chk" /> Tuyên truyền cho người thân cùng bảo vệ nguồn nước sạch</label>
+      </div>
+
+      <button class="btn-action success" onclick="createCertificate()">🎉 Nhận Chứng Nhận Đại Sứ Nước Sạch</button>
+
+      <div id="certificate" class="certificate">
+        <div class="badge">🌟 CHỨNG NHẬN ĐẠI SỨ NƯỚC SẠCH MIZUIKU 2026 🌟</div>
+        <h3 id="cert-student" style="color:#0369a1; margin:6px 0;">Em: ...</h3>
+        <p id="cert-score" style="font-weight:700; color:#15803d; margin:6px 0;"></p>
+        <p id="cert-detail" style="font-size:1rem; margin:8px 0;"></p>
+        <p style="color:#0369a1; font-weight:700; margin-bottom:0;">
+          “Nước sạch có hạn – Tiết kiệm từng giọt nước hôm nay là nuôi dưỡng tương lai ngày mai!”
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Học liệu tương tác lớp học hưởng ứng Cuộc thi Mizuiku “Bảo tồn nguồn nước – Nuôi dưỡng tương lai” 2026
+  </footer>
+
+  <script>
+    let totalPoints = 0;
+    function addPoints(pts) {
+      totalPoints = Math.max(0, totalPoints + pts);
+      document.getElementById('badge-points').textContent = totalPoints;
+    }
+
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    // ================= TRẠM 1: MẪU NƯỚC LIÊN KẾT SANG TRẠM 2 =================
+    let selectedWaterKey = 'song';
+    const waterSamples = {
+      song: {
+        name: "Nước sông phù sa",
+        desc: "<strong>🏞️ Mẫu đã chọn: Nước sông phù sa.</strong> Chứa nhiều bùn đất, lá mục và hạt cát nhỏ lơ lửng. Phù hợp để lọc thô qua 7 tầng vật liệu từ thô đến mịn!",
+        hint: "Yêu cầu: Sắp xếp đủ 7 tầng lọc chuẩn từ đáy lên miệng bình để giữ sạch cặn phù sa."
+      },
+      ao: {
+        name: "Nước ao hồ có mùi",
+        desc: "<strong>🦆 Mẫu đã chọn: Nước ao hồ có mùi.</strong> Có rêu tảo, cặn bẩn và mùi tanh. Bắt buộc phải có <strong>Than hoạt tính</strong> trong bình lọc để hấp thụ mùi và màu!",
+        hint: "Lưu ý đặc biệt: Mẫu nước này có mùi tanh, nhất định phải có lớp Than hoạt tính và đủ 7 tầng lọc!"
+      },
+      mua: {
+        name: "Nước mưa đầu mùa",
+        desc: "<strong>🌧️ Mẫu đã chọn: Nước mưa đầu mùa.</strong> Chứa bụi mịn không khí và lá khô từ mái nhà. Dễ lọc trong nhất nếu xếp đúng thứ tự các tầng lọc.",
+        hint: "Gợi ý: Nước mưa ít cặn lớn nhưng vẫn cần đủ 7 tầng lọc sạch và đun sôi trước khi uống."
+      },
+      gieng: {
+        name: "Nước giếng nhiễm phèn",
+        desc: "<strong>🪣 Mẫu đã chọn: Nước giếng nhiễm phèn.</strong> Nước ngầm có màu vàng nhạt và mùi tanh sắt. Cần có <strong>Than hoạt tính</strong> và các lớp cát lọc kỹ.",
+        hint: "Lưu ý đặc biệt: Nước nhiễm phèn cần Than hoạt tính + Cát mịn/thô để khử màu vàng và mùi tanh."
+      },
+      bien: {
+        name: "Nước biển mặn",
+        desc: "<strong>🌊 Mẫu đã chọn: Nước biển mặn.</strong> Chứa nhiều muối hòa tan trong nước. Hãy mang sang Trạm 2 lọc thử xem bình lọc cát sỏi thông thường có làm hết mặn được không nhé!",
+        hint: "Thử thách tư duy: Hãy thử lọc nước biển qua bình 7 tầng và quan sát hiện tượng khoa học!"
+      }
+    };
+
+    function selectWater(key, el) {
+      selectedWaterKey = key;
+      document.querySelectorAll('.water-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('water-detail').innerHTML = waterSamples[key].desc;
+      document.getElementById('badge-water').textContent = waterSamples[key].name;
+      document.getElementById('stem-water-name').textContent = waterSamples[key].name;
+      document.getElementById('stem-water-hint').textContent = waterSamples[key].hint;
+      resetFilter();
+    }
+
+    function goToStem() {
+      openTab('tab2', document.querySelectorAll('.tab-btn')[1]);
+    }
+
+    function toggleRole(btn, isCorrect) {
+      if (!isCorrect) {
+        btn.style.background = "#fee2e2";
+        btn.style.borderColor = "#dc2626";
+        document.getElementById('role-feedback').innerHTML = "<span style='color:#dc2626;'>⚠️ Chưa chính xác! Nước làm xăng dầu loang rộng hơn nên không dùng nước dập lửa xăng dầu nhé.</span>";
+        return;
+      }
+      btn.classList.toggle('checked');
+      const count = document.querySelectorAll('.role-item.checked').length;
+      const fb = document.getElementById('role-feedback');
+      if (count === 3) {
+        fb.innerHTML = "<span style='color:#16a34a;'>👏 Chính xác! Em đã chọn đúng cả 3 vai trò thiết yếu của nước trong đời sống và trường học!</span>";
+      } else {
+        fb.innerHTML = `<span style='color:#0284c7;'>👍 Đã chọn ${count}/3 vai trò đúng. Hãy tìm tiếp nhé!</span>`;
+      }
+    }
+
+    // ================= TRẠM 2: BÌNH LỌC STEM 7 TẦNG + GÂY NHIỄU =================
+    let layers = [];
+    const layerConfig = {
+      vai:     { label: "1. Vải xô / Lưới đáy", cls: "layer-vai", bad: false },
+      bong:    { label: "2. Bông gòn y tế", cls: "layer-bong", bad: false },
+      than:    { label: "3. Than hoạt tính", cls: "layer-than", bad: false },
+      catmin:  { label: "4. Cát mịn sạch", cls: "layer-catmin", bad: false },
+      cattho:  { label: "5. Cát thô", cls: "layer-cattho", bad: false },
+      soinho:  { label: "6. Sỏi nhỏ", cls: "layer-soinho", bad: false },
+      soilon:  { label: "7. Sỏi lớn", cls: "layer-soilon", bad: false },
+      giay:    { label: "📄 Giấy ăn (dễ rã)", cls: "layer-bad", bad: true, reason: "Giấy ăn gặp nước sẽ bị mủn rã, làm tắc bình và bẩn thêm nước!" },
+      datset:  { label: "🟤 Đất sét (bít nước)", cls: "layer-bad", bad: true, reason: "Đất sét giữ chặt nước không cho chảy qua và làm nước đục ngầu trở lại!" },
+      xaphong: { label: "🧼 Bột xà phòng (gây ô nhiễm)", cls: "layer-bad", bad: true, reason: "Xà phòng hòa tan hóa chất vào nước, gây ô nhiễm nguồn nước nghiêm trọng!" }
+    };
+
+    function addLayer(key) {
+      if (layers.length >= 7) {
+        showStemFeedback("⚠️ Bình lọc đã đủ <strong>7 tầng tối đa</strong>! Hãy bấm <strong>Chạy thí nghiệm lọc</strong> hoặc <strong>Bỏ tầng trên cùng</strong> để điều chỉnh.", "#b45309");
+        return;
+      }
+      layers.push(key);
+      renderBottle();
+    }
+
+    function undoLayer() {
+      layers.pop();
+      renderBottle();
+      document.getElementById('stem-feedback').style.display = "none";
+    }
+
+    function resetFilter() {
+      layers = [];
+      renderBottle();
+      const res = document.getElementById('water-result');
+      res.style.height = "0%";
+      res.textContent = "Chưa lọc";
+      document.getElementById('stem-feedback').style.display = "none";
+    }
+
+    function renderBottle() {
+      const bottle = document.getElementById('bottle');
+      const placeholder = document.getElementById('bottle-placeholder');
+      document.getElementById('layer-count').textContent = layers.length;
+      bottle.querySelectorAll('.layer').forEach(el => el.remove());
+
+      if (layers.length === 0) {
+        placeholder.style.display = "flex";
+        return;
+      }
+      placeholder.style.display = "none";
+
+      layers.forEach((key, idx) => {
+        const div = document.createElement('div');
+        div.className = `layer ${layerConfig[key].cls}`;
+        div.innerHTML = `<span>Tầng ${idx + 1}: ${layerConfig[key].label}</span>`;
+        bottle.appendChild(div);
+      });
+    }
+
+    function showStemFeedback(html, borderColor) {
+      const fb = document.getElementById('stem-feedback');
+      fb.style.display = "block";
+      fb.style.borderLeftColor = borderColor;
+      fb.innerHTML = html;
+    }
+
+    function runFilter() {
+      const res = document.getElementById('water-result');
+      if (layers.length === 0) {
+        showStemFeedback("❌ Bình lọc đang trống! Em hãy xếp các vật liệu từ đáy lên trên trước nhé.", "#dc2626");
+        return;
+      }
+
+      // Kiểm tra vật liệu gây nhiễu
+      const badFound = layers.find(k => layerConfig[k].bad);
+      if (badFound) {
+        res.style.height = "80%";
+        res.style.background = "#78716c";
+        res.style.color = "white";
+        res.textContent = "🚫 Nước hỏng!";
+        showStemFeedback(`<strong>❌ Thí nghiệm thất bại do có vật liệu gây nhiễu:</strong> ${layerConfig[badFound].reason} Hãy bấm <em>Bỏ tầng trên cùng</em> hoặc <em>Xóa làm lại</em> để thay bằng vật liệu tự nhiên sạch nhé!`, "#dc2626");
+        return;
+      }
+
+      // Kiểm tra trường hợp đặc biệt: Nước biển mặn (từ Trạm 1)
+      if (selectedWaterKey === 'bien') {
+        res.style.height = "82%";
+        res.style.background = "#bae6fd";
+        res.style.color = "#0f172a";
+        res.textContent = "🌊 Trong nhưng MẶN!";
+        showStemFeedback("<strong>🔬 Khám phá khoa học rất hay!</strong> Dù em xếp bình lọc rất sạch thì nước biển sau khi lọc <strong>vẫn còn vị mặn</strong> vì muối hòa tan siêu nhỏ đi qua được cát, sỏi, than. Muốn tách muối khỏi nước biển phải dùng phương pháp <em>chưng cất</em> hoặc <em>màng lọc RO chuyên dụng</em>!", "#0284c7");
+        addPoints(15);
+        return;
+      }
+
+      // Kiểm tra thiếu than hoạt tính đối với nước ao hồ mùi hoặc nước nhiễm phèn
+      if ((selectedWaterKey === 'ao' || selectedWaterKey === 'gieng') && !layers.includes('than')) {
+        res.style.height = "80%";
+        res.style.background = "#fde68a";
+        res.style.color = "#0f172a";
+        res.textContent = "⚠️ Còn mùi & màu!";
+        showStemFeedback(`<strong>🧐 Chưa đạt yêu cầu cho mẫu "${waterSamples[selectedWaterKey].name}":</strong> Nước đã bớt cặn nhưng vẫn còn màu vàng và mùi tanh vì em quên cho lớp <strong>Than hoạt tính</strong>! Hãy bổ sung Than hoạt tính vào bình lọc nhé.`, "#d97706");
+        return;
+      }
+
+      const idealOrder = ['vai', 'bong', 'than', 'catmin', 'cattho', 'soinho', 'soilon'];
+      const isExact7 = JSON.stringify(layers) === JSON.stringify(idealOrder);
+      const uniqueGood = new Set(layers).size;
+
+      res.style.height = "85%";
+      res.style.color = "#0f172a";
+
+      if (isExact7) {
+        res.style.background = "#bae6fd";
+        res.textContent = "💧 Trong veo 100%!";
+        showStemFeedback(`<strong>🎉 Xuất sắc! Bình lọc 7 tầng hoàn hảo cho mẫu "${waterSamples[selectedWaterKey].name}"!</strong><br/>Thứ tự từ dưới lên: <em>Vải xô → Bông gòn → Than hoạt tính → Cát mịn → Cát thô → Sỏi nhỏ → Sỏi lớn</em> giúp giữ lại toàn bộ rác lớn, cặn mịn và mùi hôi.<br/>⚠️ <strong>Ghi nhớ an toàn:</strong> Nước lọc thô trong veo nhưng vẫn có thể chứa vi khuẩn vô hình, cần <strong>đun sôi hoặc khử khuẩn</strong> trước khi uống!`, "#16a34a");
+        addPoints(30);
+      } else if (layers.length === 7 && uniqueGood >= 6) {
+        res.style.background = "#e0f2fe";
+        res.textContent = "💦 Nước khá trong";
+        showStemFeedback("<strong>👍 Bình đủ 7 tầng và nước khá trong!</strong> Tuy nhiên thứ tự một số tầng chưa tối ưu (nên xếp vật liệu hạt lớn ở trên cùng để chặn rác trước, hạt mịn và bông gòn ở dưới đáy). Em có thể thử xếp lại chuẩn 7 tầng để đạt điểm tối đa nhé!", "#0284c7");
+        addPoints(15);
+      } else {
+        res.style.background = "#d6d3d1";
+        res.textContent = "🌫️ Còn lợn cợn";
+        showStemFeedback(`<strong>🧐 Bình mới có ${layers.length}/7 tầng lọc:</strong> Nước chảy qua quá nhanh nên chưa giữ hết cặn bẩn. Em hãy xếp đủ <strong>7 tầng từ thô ở trên xuống mịn ở dưới</strong> để lọc sạch mẫu "${waterSamples[selectedWaterKey].name}" nhé!`, "#d97706");
+      }
+    }
+
+    // ================= TRẠM 3: GIẢI CỨU DÒNG SÔNG QUA TÌNH HUỐNG =================
+    let riverScore = 10;
+    const missions = [
+      {
+        title: "Điểm nóng 1: Bãi rác sinh hoạt ven bờ sông 🗑️",
+        question: "Trên đường đi học về, nhóm em thấy nhiều túi ni-lông và vỏ hộp sữa bị vứt ngổn ngang ngay sát mép nước bờ sông. Nhóm em nên làm gì?",
+        solved: false,
+        options: [
+          { text: "A. Đẩy hết rác xuống lòng sông cho nước cuốn trôi đi chỗ khác cho sạch bờ.", correct: false, msg: "❌ Không được! Đẩy rác xuống sông sẽ làm tắc nghẽn dòng chảy, cá chết và gây ô nhiễm cả vùng hạ lưu." },
+          { text: "B. Đốt ngay đống rác nhựa tại bờ sông cho nhanh hết.", correct: false, msg: "❌ Đốt rác nhựa sinh ra khói độc hại và tro bụi rơi thẳng xuống làm nhiễm độc nguồn nước." },
+          { text: "C. Cùng người lớn thu gom, phân loại rác bỏ vào thùng đúng quy định và cắm biển nhắc nhở giữ sạch bờ sông.", correct: true, msg: "✅ Tuyệt vời! Thu gom và phân loại rác đúng cách giúp ngăn rác thải nhựa trôi ra sông." }
+        ]
+      },
+      {
+        title: "Điểm nóng 2: Khu vực vòi nước rửa tay sân trường 🚰",
+        question: "Giờ ra chơi kết thúc, em đi ngang qua khu rửa tay của trường thấy một vòi nước vẫn đang chảy xối xả vì bạn trước quên khóa. Em xử lý thế nào?",
+        solved: false,
+        options: [
+          { text: "A. Khóa chặt vòi nước ngay lập tức, kiểm tra các vòi bên cạnh và nhắc nhở các bạn cùng tiết kiệm nước.", correct: true, msg: "✅ Chính xác! Mỗi phút vòi nước chảy lãng phí có thể mất tới 6–10 lít nước sạch." },
+          { text: "B. Kệ vòi nước chảy vì đó không phải vòi do em mở, chạy nhanh vào lớp kẻo muộn.", correct: false, msg: "❌ Nước sạch có hạn! Thấy lãng phí mà bỏ qua sẽ làm cạn kiệt nguồn nước chung của mọi người." },
+          { text: "C. Lấy tay bịt vòi nước té nước trêu đùa các bạn cho vui rồi đi vào lớp.", correct: false, msg: "❌ Nghịch nước vừa gây lãng phí nước sạch vừa làm trơn trượt sân trường rất nguy hiểm." }
+        ]
+      },
+      {
+        title: "Điểm nóng 3: Cống thoát nước khu bếp ăn & gia đình 🍲",
+        question: "Sau bữa ăn, còn thừa dầu mỡ chiên rán và thức ăn vụn trong chảo. Cách xử lý nào bảo vệ đường ống và nguồn nước sông hồ?",
+        solved: false,
+        options: [
+          { text: "A. Đổ thẳng dầu mỡ thừa xuống bồn rửa chén rồi xả thật nhiều nước nóng.", correct: false, msg: "❌ Dầu mỡ nguội đi sẽ đóng mảng gây tắc cống và nổi váng ngăn cản ô-xy hòa tan trong nước sông." },
+          { text: "B. Gạt thức ăn thừa vào thùng rác hữu cơ, dùng giấy thấm lau bớt dầu mỡ vào thùng rác trước khi rửa.", correct: true, msg: "✅ Quá chuẩn! Cách làm này vừa chống tắc cống vừa giữ sạch nguồn nước thải sinh hoạt." },
+          { text: "C. Đổ ra gốc cây xanh trước cổng trường cho cây mau lớn.", correct: false, msg: "❌ Dầu mỡ làm bít rễ cây và ngấm xuống đất gây ô nhiễm mạch nước ngầm." }
+        ]
+      },
+      {
+        title: "Điểm nóng 4: Bờ đất ven suối, ven sông bị xói mòn 🌳",
+        question: "Mỗi khi trời mưa lớn, đất cát hai bên bờ sông trống trơn bị rửa trôi xuống làm nước sông đục ngầu. Giải pháp bền vững nhất là gì?",
+        solved: false,
+        options: [
+          { text: "A. Trồng nhiều cây xanh, thảm cỏ và tre ven bờ để rễ cây giữ đất và lọc tự nhiên nguồn nước.", correct: true, msg: "✅ Đúng rồi! Cây xanh ven bờ như 'lá chắn tự nhiên' chống xói mòn và bảo vệ nguồn nước." },
+          { text: "B. Đào thêm đất cát ven bờ mang đi nơi khác.", correct: false, msg: "❌ Đào bới ven bờ càng làm sạt lở nghiêm trọng và đục nguồn nước hơn." },
+          { text: "C. Chặt hết cây cối ven sông để lấy chỗ phơi đồ.", correct: false, msg: "❌ Mất cây xanh sẽ khiến đất bị rửa trôi nhanh mỗi khi mưa xuống." }
+        ]
+      },
+      {
+        title: "Điểm nóng 5: Thói quen sử dụng nước uống ở lớp 🧴",
+        question: "Khi tham gia hoạt động ngoài trời ở trường, lớp em thường thấy nhiều chai nhựa uống dở nửa chai rồi bỏ lại. Em đề xuất giải pháp nào?",
+        solved: false,
+        options: [
+          { text: "A. Khuyến khích các bạn mang bình nước cá nhân từ nhà và uống hết lượng nước mình đã rót.", correct: true, msg: "✅ Rất thiết thực! Vừa tiết kiệm nước uống vừa giảm hàng trăm chai nhựa thải ra môi trường mỗi tháng." },
+          { text: "B. Mua thêm thật nhiều chai nhựa nhỏ để ai uống không hết thì vứt đi cho gọn.", correct: false, msg: "❌ Làm vậy vừa lãng phí nước sạch vừa tăng rác thải nhựa khó phân hủy." },
+          { text: "C. Đổ phần nước uống dở xuống nền lớp học rồi ném chai vào bụi cây.", correct: false, msg: "❌ Vứt chai nhựa bừa bãi sẽ theo nước mưa trôi thẳng ra kênh rạch, sông suối." }
+        ]
+      }
+    ];
+
+    function openMission(idx) {
+      document.querySelectorAll('.mission-card').forEach((c, i) => {
+        c.classList.toggle('active-mission', i === idx);
+      });
+
+      const m = missions[idx];
+      const box = document.getElementById('scenario-box');
+      let html = `<strong>${m.title}</strong><p style="margin:8px 0; line-height:1.5;">${m.question}</p><div class="choice-list">`;
+      m.options.forEach((opt, oIdx) => {
+        html += `<button class="choice-btn" onclick="answerMission(${idx}, ${oIdx})">${opt.text}</button>`;
+      });
+      html += `</div><div id="mission-feedback" style="margin-top:12px; font-weight:700;"></div>`;
+      box.innerHTML = html;
+    }
+
+    function answerMission(mIdx, oIdx) {
+      const m = missions[mIdx];
+      const opt = m.options[oIdx];
+      const fb = document.getElementById('mission-feedback');
+      const card = document.getElementById(`m-card-${mIdx}`);
+      const status = document.getElementById(`m-status-${mIdx}`);
+
+      if (opt.correct) {
+        fb.innerHTML = `<span style="color:#15803d;">${opt.msg}</span>`;
+        if (!m.solved) {
+          m.solved = true;
+          riverScore = Math.min(100, riverScore + 18);
+          addPoints(20);
+          card.classList.remove('wrong-pick');
+          card.classList.add('solved');
+          status.textContent = "✅ Đã hồi sinh (+18 điểm)";
+          updateRiverVisual();
+        }
+      } else {
+        fb.innerHTML = `<span style="color:#dc2626;">${opt.msg}</span>`;
+        if (!m.solved) {
+          riverScore = Math.max(5, riverScore - 5);
+          card.classList.add('wrong-pick');
+          status.textContent = "⚠️ Chọn nhầm (-5 điểm), thử lại!";
+          updateRiverVisual();
+        }
+      }
+    }
+
+    function updateRiverVisual() {
+      document.getElementById('river-score').textContent = riverScore;
+      document.getElementById('badge-river').textContent = `${riverScore}/100`;
+      const fill = document.getElementById('river-fill');
+      const scene = document.getElementById('river-scene');
+      const water = document.getElementById('river-water');
+      const topBank = document.getElementById('bank-top');
+      const botBank = document.getElementById('bank-bottom');
+
+      fill.style.width = riverScore + "%";
+
+      if (riverScore < 45) {
+        fill.style.background = "#dc2626";
+        scene.style.background = "#fef2f2";
+        water.style.background = "#78716c";
+        water.innerHTML = "<span>🛍️ Rác thải nổi</span><span>🛢️ Nước thải đen</span><span>🥀 Cá vắng bóng</span>";
+        topBank.textContent = "🏭 🗑️ 🥀 🏚️ 🗑️";
+        botBank.textContent = "🚮 🪵 🧴 🍂 🗑️";
+      } else if (riverScore < 100) {
+        fill.style.background = "#f59e0b";
+        scene.style.background = "#fffbeb";
+        water.style.background = "#38bdf8";
+        water.innerHTML = "<span>💧 Nước đang trong dần</span><span>🐟 Cá nhỏ bơi về</span>";
+        topBank.textContent = "🌳 🏡 🌿 🌼";
+        botBank.textContent = "🌿 ♻️ 🌳 🌱";
+      } else {
+        fill.style.background = "#16a34a";
+        scene.style.background = "#ecfdf5";
+        water.style.background = "#0284c7";
+        water.innerHTML = "<span>🐟</span><span>🐠</span><span>💧 Dòng sông xanh – sạch – đẹp 100%!</span><span>🐢</span><span>🦆</span>";
+        topBank.textContent = "🌳 🏡 🌸 🦋 🌳";
+        botBank.textContent = "🌼 ♻️ 🌳 🌱 🌿";
+      }
+    }
+
+    // ================= TRẠM 4: CHỨNG NHẬN =================
+    function createCertificate() {
+      const name = document.getElementById('student-name').value.trim() || "Học sinh Tiểu học";
+      const cls = document.getElementById('student-class').value.trim() || "Lớp học Mizuiku";
+      const checkedCount = document.querySelectorAll('.pledge-chk:checked').length;
+
+      if (checkedCount === 0) {
+        alert("Em hãy tích chọn ít nhất 1 hành động bảo vệ nguồn nước nhé!");
+        return;
+      }
+
+      document.getElementById('cert-student').textContent = `Bạn / Nhóm: ${name} – ${cls}`;
+      document.getElementById('cert-score').textContent = `Điểm trải nghiệm: ${totalPoints} điểm • Độ sạch dòng sông: ${riverScore}/100`;
+      document.getElementById('cert-detail').textContent = `Đã hoàn thành xuất sắc chuỗi hoạt động Khám phá nguồn nước – Thí nghiệm STEM 7 tầng – Giải cứu dòng sông và cam kết thực hiện ${checkedCount} hành động bảo vệ nguồn nước mỗi ngày!`;
+      document.getElementById('certificate').style.display = "block";
+    }
+
+    // Mở sẵn nhiệm vụ 1 ở Trạm 3
+    openMission(0);
+  </script>
+</body>
+</html>
