@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mizuiku 2026 - Phòng Thí Nghiệm Ảo: Em Yêu Nước Sạch</title>
+  <title>Mizuiku 2026 - Khoa học 4 (KNTT): Em Yêu Nước Sạch</title>
   <style>
     :root {
       --primary: #0284c7;
@@ -42,12 +42,12 @@
 
     header h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-size: clamp(1.25rem, 3vw, 1.95rem);
     }
 
     header p {
       margin: 0;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       opacity: 0.95;
     }
 
@@ -138,7 +138,7 @@
     h2 {
       margin-top: 0;
       color: var(--primary-dark);
-      font-size: 1.3rem;
+      font-size: 1.28rem;
     }
 
     .subtitle {
@@ -149,7 +149,68 @@
       line-height: 1.45;
     }
 
-    /* Trạm 1 */
+    /* Kiến thức nền SGK */
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .k-card {
+      background: #f0f9ff;
+      border: 2px solid #7dd3fc;
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    .k-card h4 {
+      margin: 0 0 8px;
+      color: #0369a1;
+      font-size: 1rem;
+    }
+
+    .k-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #1e293b;
+    }
+
+    .clean-method-box {
+      background: #fefce8;
+      border: 2px solid #fde047;
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .method-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .method-item {
+      background: white;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+
+    .method-item select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 7px;
+      border-radius: 8px;
+      border: 1.5px solid #93c5fd;
+      font-weight: 600;
+    }
+
+    /* Trạm 1 - Mẫu nước */
     .water-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -205,29 +266,6 @@
       margin-bottom: 16px;
       font-size: 0.96rem;
       line-height: 1.55;
-    }
-
-    .role-quiz {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
-
-    .role-item {
-      padding: 12px;
-      border-radius: 12px;
-      border: 2px dashed #93c5fd;
-      background: #fff;
-      cursor: pointer;
-      font-weight: 600;
-      text-align: left;
-      transition: 0.2s;
-    }
-
-    .role-item.checked {
-      background: #dcfce7;
-      border: 2px solid var(--success);
-      color: #14532d;
     }
 
     /* Trạm 2 & Trạm 3 STEM Layout */
@@ -386,7 +424,7 @@
       color: #0f172a;
     }
 
-    /* TRẠM 3 MỚI: TIẾT KIỆM NƯỚC & BÌNH TƯỚI NHỎ GIỌT */
+    /* TRẠM 3: TIẾT KIỆM NƯỚC & BÌNH TƯỚI NHỎ GIỌT */
     .drip-stage {
       width: 100%;
       max-width: 310px;
@@ -682,8 +720,8 @@
 <body>
 
   <header>
-    <h1>💧 MIZUIKU 2026 – PHÒNG THÍ NGHIỆM NƯỚC SẠCH</h1>
-    <p>Học liệu tương tác: Khám phá – Lọc nước STEM – Tiết kiệm & Tưới nhỏ giọt – Giải cứu Dòng sông</p>
+    <h1>💧 MIZUIKU 2026 – PHÒNG THÍ NGHIỆM NƯỚC SẠCH (KHOA HỌC 4 - KNTT)</h1>
+    <p>Bài 3: Sự ô nhiễm và bảo vệ nguồn nước. Một số cách làm sạch nước</p>
   </header>
 
   <div class="status-strip">
@@ -695,20 +733,88 @@
 
   <div class="container">
     <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('tab1', this)">1. Chọn mẫu nước</button>
+      <button class="tab-btn active" onclick="openTab('tab1', this)">1. Kiến thức nền & Mẫu nước</button>
       <button class="tab-btn" onclick="openTab('tab2', this)">2. Lọc nước 7 tầng</button>
       <button class="tab-btn" onclick="openTab('tab3', this)">3. Tiết kiệm & Tưới nhỏ giọt</button>
       <button class="tab-btn" onclick="openTab('tab4', this)">4. Giải cứu dòng sông</button>
       <button class="tab-btn" onclick="openTab('tab5', this)">5. Đại sứ Nước sạch</button>
     </div>
 
-    <!-- TRẠM 1: KHÁM PHÁ & CHỌN MẪU NƯỚC -->
+    <!-- TRẠM 1: KIẾN THỨC NỀN CHUẨN SGK KNTT & CHỌN MẪU NƯỚC -->
     <section id="tab1" class="panel active">
-      <h2>🌊 Trạm 1: Khám phá nguồn nước & Lấy mẫu thí nghiệm</h2>
+      <h2>📘 Trạm 1: Kiến thức nền (SGK Khoa học 4 - KNTT) & Lấy mẫu thí nghiệm</h2>
       <p class="subtitle">
-        Bấm vào từng nguồn nước để tìm hiểu tính chất. Mẫu nước em chọn sẽ được chuyển sang <strong>Trạm 2 (Lọc nước)</strong> và có thể tái sử dụng ở <strong>Trạm 3 (Tưới cây tiết kiệm)</strong>!
+        Trước khi vào phòng thí nghiệm chế tạo, hãy cùng nắm vững <strong>kiến thức cốt lõi của Bài 3</strong> và chọn một mẫu nước tự nhiên để mang sang Trạm 2 xử lý!
       </p>
 
+      <!-- Khối 1: Kiến thức nền trọng tâm theo SGK -->
+      <div class="knowledge-grid">
+        <div class="k-card">
+          <h4>⚠️ 1. Dấu hiệu & Tác hại nước ô nhiễm</h4>
+          <ul>
+            <li><strong>Dấu hiệu:</strong> Có màu, có mùi hôi, có chất bẩn, chứa vi sinh vật gây bệnh hoặc chất tan có hại.</li>
+            <li><strong>Tác hại:</strong> Gây các bệnh <em>đau mắt, tiêu chảy, bệnh ngoài da...</em> và làm chết cá, sinh vật dưới nước.</li>
+          </ul>
+        </div>
+
+        <div class="k-card">
+          <h4>🧪 2. Ba cách làm sạch nước (Mục 4 SGK)</h4>
+          <ul>
+            <li><strong>Lọc nước (bông, cát, sỏi):</strong> Loại bỏ các <em>chất không tan</em> làm nước đục.</li>
+            <li><strong>Khử trùng:</strong> Loại bỏ hầu hết vi khuẩn và mùi (dùng cho nước bể bơi).</li>
+            <li><strong>Đun sôi:</strong> Diệt vi khuẩn trong nước máy/nước đã lọc để <em>uống an toàn</em>.</li>
+          </ul>
+        </div>
+
+        <div class="k-card">
+          <h4>💧 3. Vì sao phải tiết kiệm nước?</h4>
+          <ul>
+            <li>Nước ngọt sạch là tài nguyên <strong>có hạn</strong>.</li>
+            <li>Tiết kiệm nước giúp chia sẻ nguồn nước cho nhiều người khác, giảm chi phí sinh hoạt và chống cạn kiệt nguồn nước.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Khối 2: Vận dụng nhanh kiến thức nền SGK trang 16 -->
+      <div class="clean-method-box">
+        <strong>🎯 Thử thách kiến thức nền (SGK trang 16): Chọn cách làm sạch phù hợp cho từng loại nước:</strong>
+        <div class="method-row">
+          <div class="method-item">
+            <strong>1. Nước đục (nhiều bùn đất):</strong>
+            <select id="sel-m1">
+              <option value="">-- Chọn cách làm sạch --</option>
+              <option value="loc">Lọc nước (qua bông, cát, sỏi)</option>
+              <option value="khutrung">Cho chất khử trùng</option>
+              <option value="dunsoi">Đun sôi ngay</option>
+            </select>
+          </div>
+          <div class="method-item">
+            <strong>2. Nước trong bể bơi công cộng:</strong>
+            <select id="sel-m2">
+              <option value="">-- Chọn cách làm sạch --</option>
+              <option value="loc">Lọc nước</option>
+              <option value="khutrung">Khử trùng</option>
+              <option value="dunsoi">Đun sôi cả bể</option>
+            </select>
+          </div>
+          <div class="method-item">
+            <strong>3. Nước máy (đã qua nhà máy):</strong>
+            <select id="sel-m3">
+              <option value="">-- Chọn cách làm sạch --</option>
+              <option value="loc">Lọc lại qua cát sỏi</option>
+              <option value="khutrung">Thêm chất khử trùng</option>
+              <option value="dunsoi">Đun sôi trước khi uống</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-action" style="padding:7px 14px; font-size:0.88rem;" onclick="checkKnowledgeQuiz()">✅ Kiểm tra kiến thức nền</button>
+        <span id="knowledge-fb" style="font-weight:700; margin-left:8px; font-size:0.9rem;"></span>
+      </div>
+
+      <hr style="border:none; border-top:1px solid #e2e8f0; margin:16px 0;" />
+
+      <!-- Khối 3: Chọn mẫu nước thực tế chuyển sang Trạm 2 -->
+      <h3>🔍 Bước tiếp theo: Chọn 01 mẫu nước thực tế để mang sang Trạm 2 (Lọc nước)</h3>
       <div class="water-grid">
         <div class="water-card selected" onclick="selectWater('song', this)">
           <span class="emoji">🏞️</span>
@@ -741,25 +847,14 @@
         <strong>🏞️ Mẫu đã chọn: Nước sông phù sa.</strong> Chứa nhiều bùn đất, lá mục và hạt cát nhỏ lơ lửng. Phù hợp để lọc thô qua các tầng vật liệu từ thô đến mịn!
       </div>
 
-      <button class="btn-action" onclick="openTab('tab2', document.querySelectorAll('.tab-btn')[1])">➡️ Mang mẫu nước này sang Trạm 2 để lọc thử</button>
-
-      <hr style="border:none; border-top:1px solid #e2e8f0; margin:20px 0;" />
-
-      <h3>🎯 Thử thách nhanh: Đâu là vai trò của nước trong cuộc sống? (Chọn tất cả ý đúng)</h3>
-      <div class="role-quiz">
-        <button class="role-item" onclick="toggleRole(this, true)">🚰 Uống, nấu ăn, tắm giặt hằng ngày</button>
-        <button class="role-item" onclick="toggleRole(this, true)">🌱 Tưới tiêu nông nghiệp và nuôi thủy sản</button>
-        <button class="role-item" onclick="toggleRole(this, false)">🔥 Dùng nước để dập tắt đám cháy xăng dầu đang bùng lớn</button>
-        <button class="role-item" onclick="toggleRole(this, true)">🏫 Rửa tay sạch khuẩn, giữ vệ sinh trường lớp</button>
-      </div>
-      <p id="role-feedback" style="font-weight:700; margin-top:10px;"></p>
+      <button class="btn-action success" onclick="openTab('tab2', document.querySelectorAll('.tab-btn')[1])">➡️ Mang mẫu nước này sang Trạm 2 để lọc thử</button>
     </section>
 
     <!-- TRẠM 2: THÍ NGHIỆM STEM LỌC NƯỚC 7 TẦNG -->
     <section id="tab2" class="panel">
-      <h2>🔬 Trạm 2: Chế tạo bình lọc nước STEM 7 tầng</h2>
+      <h2>🔬 Trạm 2: Chế tạo bình lọc nước STEM 7 tầng (Mở rộng từ Hình 5 SGK)</h2>
       <p class="subtitle">
-        Xếp lần lượt <strong>tối đa 7 tầng vật liệu từ dưới đáy bình lên trên miệng bình</strong> sao cho giữ lại rác lớn ở trên, cặn mịn và mùi hôi ở dưới. Cảnh giác với các <strong>vật liệu gây nhiễu</strong>!
+        Kế thừa mô hình lọc đơn giản <em>Bông – Cát – Sỏi</em> trong SGK (trang 15), em hãy nâng cấp thành <strong>bình lọc 7 tầng từ dưới đáy lên miệng bình</strong>. Cảnh giác với các <strong>vật liệu gây nhiễu</strong>!
       </p>
 
       <div class="stem-banner">
@@ -841,26 +936,25 @@
       </div>
     </section>
 
-    <!-- TRẠM 3 MỚI: SỬ DỤNG NƯỚC TIẾT KIỆM, HIỆU QUẢ & THIẾT KẾ BÌNH TƯỚI NHỎ GIỌT -->
+    <!-- TRẠM 3: SỬ DỤNG NƯỚC TIẾT KIỆM, HIỆU QUẢ & THIẾT KẾ BÌNH TƯỚI NHỎ GIỌT -->
     <section id="tab3" class="panel">
       <h2>🌱 Trạm 3: Sử dụng nước tiết kiệm, hiệu quả & Thiết kế Bình tưới nhỏ giọt</h2>
       <p class="subtitle">
-        Nước sạch chỉ chiếm chưa tới 1% lượng nước ngọt con người dùng được trên Trái Đất. Hãy hoàn thành 2 thử thách dưới đây để học cách <strong>tái sử dụng nước</strong> và <strong>chế tạo bình tưới nhỏ giọt STEM</strong> chăm sóc vườn trường!
+        Vận dụng Mục 3 SGK (Hình 3 & Hình 4, trang 14–15), hãy thực hành <strong>khóa vòi khi xoa xà phòng</strong>, <strong>tái sử dụng nước</strong> và <strong>chế tạo bình tưới nhỏ giọt STEM</strong> chăm sóc vườn trường!
       </p>
 
-      <!-- Phần A: Thử thách thực hành tiết kiệm & tái sử dụng nước (Theo M10 & M27 Mizuiku) -->
-      <h3>📊 Phần A: Thí nghiệm đo lường tiết kiệm & tái sử dụng nước hằng ngày</h3>
+      <h3>📊 Phần A: Thực hành tiết kiệm & tái sử dụng nước hằng ngày (Hình 4 SGK)</h3>
       <div class="compare-cards">
         <div class="habit-card">
-          <strong>1. Khi rửa tay với xà phòng (30 giây):</strong>
-          <p style="font-size:0.9rem; color:#475569; margin:6px 0;">Nếu mở vòi chảy liên tục tốn ~4 lít nước. Nếu khóa vòi lúc xoa xà phòng chỉ tốn ~1 lít.</p>
+          <strong>1. Khi rửa tay với xà phòng (Hình 4c, 4d SGK):</strong>
+          <p style="font-size:0.9rem; color:#475569; margin:6px 0;">Mở vòi chảy liên tục tốn ~4 lít nước. Khóa vòi lúc xoa xà phòng chỉ tốn ~1 lít.</p>
           <button class="btn-action" style="padding:7px 12px; font-size:0.86rem;" onclick="checkSavingHabit(1, true)">✅ Khóa vòi khi xoa xà phòng</button>
-          <button class="btn-action secondary" style="padding:7px 12px; font-size:0.86rem;" onclick="checkSavingHabit(1, false)">❌ Mở vòi suốt 30 giây</button>
+          <button class="btn-action secondary" style="padding:7px 12px; font-size:0.86rem;" onclick="checkSavingHabit(1, false)">❌ Mở vòi suốt quá trình</button>
           <div id="habit-fb-1" style="font-size:0.86rem; font-weight:700; margin-top:8px;"></div>
         </div>
 
         <div class="habit-card">
-          <strong>2. Nước sau khi rửa rau / vo gạo ở nhà:</strong>
+          <strong>2. Nước sau khi rửa rau / vo gạo ở gia đình:</strong>
           <p style="font-size:0.9rem; color:#475569; margin:6px 0;">Chậu nước rửa rau, vo gạo không chứa hóa chất tẩy rửa nên hoàn toàn có thể tái sử dụng.</p>
           <button class="btn-action" style="padding:7px 12px; font-size:0.86rem;" onclick="checkSavingHabit(2, true)">✅ Tưới cây, tưới bồn hoa</button>
           <button class="btn-action secondary" style="padding:7px 12px; font-size:0.86rem;" onclick="checkSavingHabit(2, false)">❌ Đổ thẳng xuống cống</button>
@@ -870,7 +964,6 @@
 
       <hr style="border:none; border-top:1px solid #e2e8f0; margin:18px 0;" />
 
-      <!-- Phần B: Xưởng chế tạo STEM Bình tưới nước nhỏ giọt -->
       <h3>🛠️ Phần B: Xưởng chế tạo STEM – Thiết kế Bình tưới nước nhỏ giọt</h3>
       <p class="subtitle">
         Hãy lắp ráp một <strong>bình tưới nhỏ giọt tự động</strong> từ vật liệu tái chế để tưới cây trong 3 ngày nghỉ lễ mà không làm ngập úng hay lãng phí nước!
@@ -958,7 +1051,7 @@
     <section id="tab4" class="panel">
       <h2>🏞️ Trạm 4: Giải cứu Dòng sông quê em (5 Nhiệm vụ thực tế)</h2>
       <p class="subtitle">
-        Dòng sông đang ô nhiễm nặng! Em hãy bấm vào <strong>từng điểm nóng</strong> bên dưới, đọc tình huống thực tế ở trường học/địa phương và chọn <strong>cách xử lý đúng đắn nhất</strong> để hồi sinh dòng sông (chọn sai sẽ làm sông ô nhiễm thêm!).
+        Vận dụng Mục 1 & Mục 2 SGK (Nguyên nhân ô nhiễm và biện pháp bảo vệ nguồn nước), em hãy bấm vào <strong>từng điểm nóng</strong> bên dưới và chọn <strong>cách xử lý đúng đắn nhất</strong> để hồi sinh dòng sông!
       </p>
 
       <div>
@@ -1039,7 +1132,7 @@
   </div>
 
   <footer>
-    Học liệu tương tác lớp học hưởng ứng Cuộc thi Mizuiku “Bảo tồn nguồn nước – Nuôi dưỡng tương lai” 2026
+    Học liệu tương tác Khoa học 4 (Kết nối tri thức với cuộc sống) – Hưởng ứng Cuộc thi Mizuiku 2026
   </footer>
 
   <script>
@@ -1056,12 +1149,35 @@
       if (btn) btn.classList.add('active');
     }
 
-    // ================= TRẠM 1 =================
+    // ================= TRẠM 1: KIẾN THỨC NỀN SGK + MẪU NƯỚC =================
+    let knowledgeDone = false;
+    function checkKnowledgeQuiz() {
+      const m1 = document.getElementById('sel-m1').value;
+      const m2 = document.getElementById('sel-m2').value;
+      const m3 = document.getElementById('sel-m3').value;
+      const fb = document.getElementById('knowledge-fb');
+
+      if (!m1 || !m2 || !m3) {
+        fb.innerHTML = "<span style='color:#d97706;'>⚠️ Em hãy chọn đủ cả 3 trường hợp nhé!</span>";
+        return;
+      }
+
+      if (m1 === 'loc' && m2 === 'khutrung' && m3 === 'dunsoi') {
+        fb.innerHTML = "<span style='color:#16a34a;'>🎉 Chính xác 100%! Trong đó nước máy đun sôi để nguội là uống được ngay!</span>";
+        if (!knowledgeDone) {
+          knowledgeDone = true;
+          addPoints(15);
+        }
+      } else {
+        fb.innerHTML = "<span style='color:#dc2626;'>❌ Chưa đúng hết! Gợi ý SGK tr.16: Nước đục → Lọc; Nước bể bơi → Khử trùng; Nước máy → Đun sôi trước khi uống.</span>";
+      }
+    }
+
     let selectedWaterKey = 'song';
     const waterSamples = {
       song: {
         name: "Nước sông phù sa",
-        desc: "<strong>🏞️ Mẫu đã chọn: Nước sông phù sa.</strong> Chứa nhiều bùn đất, lá mục và hạt cát nhỏ lơ lửng. Phù hợp để lọc thô qua 7 tầng vật liệu từ thô đến mịn!",
+        desc: "<strong>🏞️ Mẫu đã chọn: Nước sông phù sa.</strong> Chứa nhiều bùn đất, lá mục và hạt cát nhỏ lơ lửng. Phù hợp để lọc thô qua các tầng vật liệu từ thô đến mịn!",
         hint: "Yêu cầu: Sắp xếp đủ 7 tầng lọc chuẩn từ đáy lên miệng bình để giữ sạch cặn phù sa."
       },
       ao: {
@@ -1097,24 +1213,7 @@
       resetFilter();
     }
 
-    function toggleRole(btn, isCorrect) {
-      if (!isCorrect) {
-        btn.style.background = "#fee2e2";
-        btn.style.borderColor = "#dc2626";
-        document.getElementById('role-feedback').innerHTML = "<span style='color:#dc2626;'>⚠️ Chưa chính xác! Nước làm xăng dầu loang rộng hơn nên không dùng nước dập lửa xăng dầu nhé.</span>";
-        return;
-      }
-      btn.classList.toggle('checked');
-      const count = document.querySelectorAll('.role-item.checked').length;
-      const fb = document.getElementById('role-feedback');
-      if (count === 3) {
-        fb.innerHTML = "<span style='color:#16a34a;'>👏 Chính xác! Em đã chọn đúng cả 3 vai trò thiết yếu của nước trong đời sống và trường học!</span>";
-      } else {
-        fb.innerHTML = `<span style='color:#0284c7;'>👍 Đã chọn ${count}/3 vai trò đúng. Hãy tìm tiếp nhé!</span>`;
-      }
-    }
-
-    // ================= TRẠM 2 =================
+    // ================= TRẠM 2: BÌNH LỌC STEM 7 TẦNG =================
     let layers = [];
     const layerConfig = {
       vai:     { label: "1. Vải xô / Lưới đáy", cls: "layer-vai", bad: false },
@@ -1230,7 +1329,7 @@
       if (isExact7) {
         res.style.background = "#bae6fd";
         res.textContent = "💧 Trong veo 100%!";
-        showStemFeedback(`<strong>🎉 Xuất sắc! Bình lọc 7 tầng hoàn hảo cho mẫu "${waterSamples[selectedWaterKey].name}"!</strong><br/>⚠️ <strong>Ghi nhớ an toàn:</strong> Nước lọc thô trong veo nhưng vẫn có thể chứa vi khuẩn vô hình, cần <strong>đun sôi hoặc khử khuẩn</strong> trước khi uống!`, "#16a34a");
+        showStemFeedback(`<strong>🎉 Xuất sắc! Bình lọc 7 tầng hoàn hảo cho mẫu "${waterSamples[selectedWaterKey].name}"!</strong><br/>⚠️ <strong>Ghi nhớ an toàn (SGK tr.16):</strong> Lọc chỉ loại bỏ chất không tan; muốn uống được cần <strong>đun sôi hoặc khử khuẩn</strong>!`, "#16a34a");
         addPoints(30);
       } else if (layers.length === 7 && uniqueGood >= 6) {
         res.style.background = "#e0f2fe";
@@ -1263,11 +1362,9 @@
 
     function setDripPart(part, val, btnEl) {
       dripDesign[part] = val;
-      // Highlight button in same group
       btnEl.parentElement.querySelectorAll('.mat-btn').forEach(b => b.classList.remove('active-opt'));
       btnEl.classList.add('active-opt');
 
-      // Update visual preview
       const bVis = document.getElementById('drip-bottle-vis');
       const wVis = document.getElementById('drip-water-vis');
       const cVis = document.getElementById('drip-cap-vis');
@@ -1358,7 +1455,6 @@
         return;
       }
 
-      // Trường hợp thành công!
       wVis.style.height = '65%';
       dropZone.innerHTML = '<span class="drop-anim">💧</span>';
       plant.textContent = '🌿🌺';
@@ -1526,7 +1622,7 @@
 
       document.getElementById('cert-student').textContent = `Bạn / Nhóm: ${name} – ${cls}`;
       document.getElementById('cert-score').textContent = `Điểm trải nghiệm: ${totalPoints} điểm • Độ sạch dòng sông: ${riverScore}/100`;
-      document.getElementById('cert-detail').textContent = `Đã hoàn thành xuất sắc chuỗi hoạt động Khám phá nguồn nước – Lọc nước STEM 7 tầng – Chế tạo Bình tưới nhỏ giọt tiết kiệm nước – Giải cứu dòng sông và cam kết thực hiện ${checkedCount} hành động bảo vệ nguồn nước mỗi ngày!`;
+      document.getElementById('cert-detail').textContent = `Đã hoàn thành xuất sắc chuỗi hoạt động Kiến thức nền Khoa học 4 – Lọc nước STEM 7 tầng – Chế tạo Bình tưới nhỏ giọt – Giải cứu dòng sông và cam kết thực hiện ${checkedCount} hành động bảo vệ nguồn nước mỗi ngày!`;
       document.getElementById('certificate').style.display = "block";
     }
 
